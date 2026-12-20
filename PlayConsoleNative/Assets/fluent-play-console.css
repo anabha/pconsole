@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Google Play Console - Safe Fallback WebView2 Fluent Polish
+   Only minimal non-layout typography, color-scheme, and scrollbar styling
+   so fallback web pages render cleanly without clipped tables or floating bars.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+  --win-font-text: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --win-scrollbar-thumb: rgba(0, 0, 0, 0.28);
+  --win-scrollbar-thumb-hover: rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --win-scrollbar-thumb: rgba(255, 255, 255, 0.28);
+    --win-scrollbar-thumb-hover: rgba(255, 255, 255, 0.46);
+  }
+}
+
+html,
+body {
+  overscroll-behavior: none;
+  font-family: var(--win-font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--win-font-text);
+}
+
+/* Windows 11 thin overlay scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--win-scrollbar-thumb);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--win-scrollbar-thumb-hover);
+}
+
+/* ==========================================================================
+   Hide Redundant Play Console Left Web Navigation Pane (Layout-Safe)
+   Leaves internal tables, cards, and modals completely untouched.
+   ========================================================================== */
+console-nav,
+material-drawer[persistent],
+material-drawer[role="navigation"],
+material-drawer:has([role="navigation"]),
+nav[role="navigation"][aria-label*="Main" i],
+nav[role="navigation"][aria-label*="Navigation" i],
+aside[role="navigation"],
+mat-sidenav,
+.mdc-drawer,
+[aria-label="Main navigation"],
+[aria-label="Primary navigation"] {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Collapse the drawer toggle button in Play Console web chrome */
+console-header [aria-label*="navigation" i],
+console-header [aria-label*="menu" i],
+header button[aria-label*="Main menu" i],
+header button[aria-label*="navigation" i],
+[role="banner"] button[aria-label*="Main menu" i],
+[role="banner"] button[aria-label*="navigation" i],
+header [aria-label*="Toggle navigation" i],
+header [aria-label*="Open navigation" i] {
+  display: none !important;
+}
+
+/* Ensure main workspace expands cleanly when left navigation is hidden */
+mat-sidenav-content,
+.mat-drawer-content,
+.mdc-drawer-app-content,
+main[role="main"],
+[role="main"] {
+  margin-left: 0 !important;
+  left: 0 !important;
+}

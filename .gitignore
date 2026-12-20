@@ -1,0 +1,14 @@
+# Sensitive Google Cloud / Play Console credentials
+*service-account*.json
+*-credentials.json
+
+# .NET / WinUI 3 build artifacts
+bin/
+obj/
+dist/
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.cache
