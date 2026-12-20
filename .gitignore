@@ -2,6 +2,14 @@
 *service-account*.json
 *-credentials.json
 
+# Signing keys & certificates (never commit private keys)
+*.pfx
+*.p12
+*.snk
+*.key
+*.pem
+*.cer
+
 # .NET / WinUI 3 build artifacts
 bin/
 obj/
